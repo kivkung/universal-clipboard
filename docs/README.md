@@ -16,3 +16,8 @@ instructions and current source take precedence over earlier handoff text.
 
 Android build/setup instructions are in [android/README.md](../android/README.md).
 Release files and build instructions are in [releases/README.md](../releases/README.md).
+
+Repository-level documents live in the project root:
+[README.md](../README.md) (English) · [README.th.md](../README.th.md) (ไทย) ·
+[SECURITY.md](../SECURITY.md) · [CHANGELOG.md](../CHANGELOG.md) ·
+[CONTRIBUTING.md](../CONTRIBUTING.md) · [LICENSE](../LICENSE).
