@@ -4,17 +4,17 @@ UTF-8 JSON; decimal JSON numbers. UCP/2 replaces ucp/0.1. Android implements thi
 
 ## Topology
 
-TCP Hub defaults to 3000. Every device, including the Hub's clipboard endpoint, opens one authenticated connection. Persist device IDs (8–64 ASCII letters/digits/hyphens); names have at most 80 characters. Desktop local command control is not part of this wire protocol. Hub is trusted and decrypts/re-encrypts relayed data.
+TCP Hub defaults to 47010 and falls back to an OS-assigned free port if that is busy; the actual port is always announced in the discovery reply and carried in invitations, so peers connect to the real value. Every device, including the Hub's clipboard endpoint, opens one authenticated connection. Persist device IDs (8–64 ASCII letters/digits/hyphens); names have at most 80 characters. Desktop local command control is not part of this wire protocol. Hub is trusted and decrypts/re-encrypts relayed data.
 
 ## Discovery
 
-UDP broadcast to 3001:
+UDP broadcast to 47011:
 ```json
 {"type":"uc.discover","protocol":"ucp/2"}
 ```
 Reply:
 ```json
-{"type":"uc.hub","protocol":"ucp/2","hubId":"...","name":"...","port":3000}
+{"type":"uc.hub","protocol":"ucp/2","hubId":"...","name":"...","port":47010}
 ```
 Use the source IP of the datagram. Always allow manual IP. Discovery is unauthenticated; pairing must verify Hub proof.
 

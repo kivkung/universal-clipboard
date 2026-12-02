@@ -8,6 +8,7 @@ import { discover } from './client.js';
 import { startService, control } from './service.js';
 import { clipboardDoctor, readClipboard } from './clipboard.js';
 import { inviteUri, parseInvite } from './pairing.js';
+import { TCP_PORT } from './config.js';
 import QRCode from 'qrcode';
 import { internetOrigin } from './internet.js';
 
@@ -19,8 +20,8 @@ const usage = [
 '  uc host --local-only           LAN only; stop publishing Internet endpoint',
 '  uc join <https-url>            Update a saved paired Host address',
 '  uc qr --internet               Private URL invite / CLI command / QR',
-'  uc host [--port 3000]           Create a Hub, start sync and show pairing QR',
-'  uc join <ip> <pin> [--port 3000] Pair and start sync',
+'  uc host [--port ' + TCP_PORT + ']      Create a Hub (auto free port if busy), start sync, show QR',
+'  uc join <ip> <pin> [--port ' + TCP_PORT + '] Pair and start sync',
 '  uc discover                    Find Hubs on this LAN',
 '  uc doctor                      Check native clipboard support',
 '  uc status                      Show status (never prints PIN)',
@@ -54,7 +55,7 @@ async function showPairingQr(invite) {
   console.log('Treat this QR as a private invitation. Run uc qr to generate a new one if expired.');
 }
 async function main() {
-  const { positionals, values } = parseArgs({ allowPositionals: true, options: { to: { type: 'string' }, address: { type: 'string' }, port: { type: 'string', default: '3000' }, 'data-dir': { type: 'string' }, help: { type: 'boolean' }, internet: { type: 'boolean' }, 'local-only': { type: 'boolean' } } });
+  const { positionals, values } = parseArgs({ allowPositionals: true, options: { to: { type: 'string' }, address: { type: 'string' }, port: { type: 'string', default: String(TCP_PORT) }, 'data-dir': { type: 'string' }, help: { type: 'boolean' }, internet: { type: 'boolean' }, 'local-only': { type: 'boolean' } } });
   if (values['data-dir']) process.env.UC_DATA_DIR = path.resolve(values['data-dir']);
   let [cmd, ...args] = positionals;
   if (values.help || cmd === 'help') { console.log(usage); return; }
@@ -103,7 +104,7 @@ async function main() {
       } else {
       const pin = third || second;
       const actualPort = third ? Number(second) : port;
-      if (!host || !/^\d{6}$/.test(pin || '') || !Number.isInteger(actualPort) || actualPort < 1 || actualPort > 65535) throw new Error('Use uc join <ip> <6-digit-pin> [--port 3000]');
+      if (!host || !/^\d{6}$/.test(pin || '') || !Number.isInteger(actualPort) || actualPort < 1 || actualPort > 65535) throw new Error('Use uc join <ip> <6-digit-pin> [--port <Hub TCP port>]');
       state.role = 'client'; state.hub = { host, port: actualPort }; state.pin = pin; delete state.pairing;
       }
     }

@@ -14,7 +14,7 @@ Native Android application (Java), Android 10+ / target API 35. No Node, Termux,
 
 1. Install the signed `../releases/0.6.0/universal-clipboard-0.6.0.apk` on a test phone. A different signing key cannot update the old APK; preserve existing data and use the original key when authorized.
 2. Run desktop UCP/2 Host 0.5.0+ for QR pairing. Keep its terminal running. PIN pairing remains compatible with older UCP/2 Hosts.
-3. Enter Host IPv4, its six-digit PIN, and the phone's device name. Port defaults to 3000; expand advanced settings only for a custom port.
+3. Enter Host IPv4, its six-digit PIN, and the phone's device name. Port defaults to 47010; expand advanced settings only for a custom port.
 4. Tap Join Host and allow notifications. Settings persist; the PIN is encrypted with Android Keystore and excluded from backups.
 5. Copy text or an image, open notifications, tap SEND. A focused Activity captures a snapshot and closes itself; no second confirmation. Or use any app's Share sheet and pick "ส่งขึ้น Host" (0.6.0) to send without copying.
 6. Notification progress remains visible for at least one second; success requires the Host's application acknowledgement. Image progress stays below 100% until verification/application completes.
