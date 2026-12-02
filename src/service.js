@@ -11,6 +11,7 @@ import { readClipboard, writeClipboard } from './clipboard.js';
 import { dataDirectory, deviceId, loadState, saveState, atomicJson } from './state.js';
 import { localIPv4s } from './net.js';
 import { HistoryStore } from './history.js';
+import { TCP_PORT } from './config.js';
 import { startInternetGateway } from './internet.js';
 import { ensureCloudflared, QuickTunnel } from './tunnel.js';
 
@@ -61,7 +62,7 @@ export async function startService({ dir = dataDirectory(), clipboard = { read: 
   try {
     const history = await new HistoryStore({ dir, partialDir: path.join(dir, 'incoming'), ...(state.historyBudgetBytes ? { budgetBytes: state.historyBudgetBytes } : {}) }).init();
     if (state.role === 'hub') {
-      hub = new Hub({ state, save, port: state.port ?? 3000, discoveryPort });
+      hub = new Hub({ state, save, port: state.port ?? TCP_PORT, discoveryPort });
       hub.on('warning', warning => log('[Hub] ' + warning));
       await hub.start();
       log('Hub: ' + localIPv4s().map(x => x.address + ':' + hub.port).join(', '));

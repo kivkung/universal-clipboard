@@ -28,7 +28,7 @@ npm install -g universal-clipboard-lan@0.6.0 --registry=https://registry.npmjs.o
 uc host --local-only
 ```
 
-Host จะแสดง IP, PIN และ QR ให้เก็บ terminal นี้เปิดไว้ หาก Windows Firewall ถามสิทธิ์ ให้อนุญาต Node.js สำหรับเครือข่าย Private ที่ใช้งานอยู่ ค่าเริ่มต้น TCP port คือ 3000
+Host จะแสดง IP, PIN และ QR ให้เก็บ terminal นี้เปิดไว้ หาก Windows Firewall ถามสิทธิ์ ให้อนุญาต Node.js สำหรับเครือข่าย Private ที่ใช้งานอยู่ ค่าเริ่มต้น TCP port คือ 47010 (ถ้าชนจะสลับไปพอร์ตว่างอัตโนมัติ แล้วแสดงพอร์ตจริงบน Host)
 
 อีกวิธีคือรัน `uc` หรือ `uc setup` ตั้งชื่อเครื่อง เลือก `h` แล้วเลือกการเชื่อมต่อแบบ local
 
