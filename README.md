@@ -30,7 +30,7 @@ It is a small-group tool, **not** a zero-trust multi-tenant service. Read
 
 ```mermaid
 flowchart LR
-  subgraph LAN["LAN (TCP 3000 · UDP 3001 discovery)"]
+  subgraph LAN["LAN (TCP 47010 · UDP 47011 discovery)"]
     A["Device A<br/>uc client"]
     H["Hub / Host<br/>uc host"]
     B["Device B<br/>uc client"]
@@ -85,7 +85,7 @@ Then keep the terminal open, copy text or an image on one machine, paste on the 
 Next time, `uc start` reuses saved settings. On Android, tap **Scan QR** and scan the
 Host's QR, then **Join Host**.
 
-- Hub listens on **TCP 3000**, **UDP 3001** for discovery (enter the IP manually if UDP is blocked).
+- Hub listens on **TCP 47010** (falls back to a free port if busy) and **UDP 47011** for discovery (enter the IP manually if UDP is blocked).
 - Guest Wi-Fi that isolates clients will not work.
 
 ## Internet mode (optional)

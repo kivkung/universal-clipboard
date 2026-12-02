@@ -41,7 +41,7 @@ final class Config {
             cipher.init(Cipher.DECRYPT_MODE,key(),new GCMParameterSpec(128,Base64.getDecoder().decode(p.getString("iv",""))));
             pin=new String(cipher.doFinal(Base64.getDecoder().decode(encrypted)), java.nio.charset.StandardCharsets.UTF_8);
         }
-        Config cfg=new Config(p.getString("host",""),p.getInt("port",3000),pin,p.getString("name",Build.MODEL),id);cfg.inviteId=p.getString("inviteId","");cfg.hubId=p.getString("hubId","");return cfg;
+        Config cfg=new Config(p.getString("host",""),p.getInt("port",47010),pin,p.getString("name",Build.MODEL),id);cfg.inviteId=p.getString("inviteId","");cfg.hubId=p.getString("hubId","");return cfg;
     }
     void save(Context c) throws Exception {
         Cipher cipher=Cipher.getInstance("AES/GCM/NoPadding"); cipher.init(Cipher.ENCRYPT_MODE,key());

@@ -53,7 +53,7 @@ public final class MainActivity extends Activity {
         pin=field(box,"PIN ของ Host","ตัวเลข 6 หลัก",InputType.TYPE_CLASS_NUMBER|InputType.TYPE_NUMBER_VARIATION_PASSWORD);
         name=field(box,"Device name · ชื่อมือถือ","Nothing Phone",InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_CAP_WORDS);
         TextView advanced=text("ตั้งค่าเพิ่มเติม ▾",14,Color.rgb(8,127,120));box.addView(advanced);gap(box,8);
-        extra=new LinearLayout(this);extra.setOrientation(LinearLayout.VERTICAL);box.addView(extra);port=field(extra,"Port","3000",InputType.TYPE_CLASS_NUMBER);extra.setVisibility(View.GONE);
+        extra=new LinearLayout(this);extra.setOrientation(LinearLayout.VERTICAL);box.addView(extra);port=field(extra,"Port","47010",InputType.TYPE_CLASS_NUMBER);extra.setVisibility(View.GONE);
         advanced.setOnClickListener(v->extra.setVisibility(extra.getVisibility()==View.VISIBLE?View.GONE:View.VISIBLE));
         join=button(box,"เชื่อมต่อ · Join Host",true);join.setId(android.R.id.button1);join.setOnClickListener(v->join());
         state=text(ClipboardService.status,14,Color.rgb(8,100,95));box.addView(state);gap(box,20);
@@ -66,7 +66,7 @@ public final class MainActivity extends Activity {
         gap(box,16);box.addView(text("เริ่มต้นบนคอม: เปิด Host แล้วใช้ IP และ PIN ที่แสดง\nLocal: ใช้เครือข่ายเดียวกัน · Internet: ใช้ QR จาก uc qr --internet\n\nSEND เปิดหน้าต่างอ่าน clipboard ชั่วครู่ แล้วส่งไปยัง Host โดยตรง\nSTOP ปิดแอปทั้งหมด เปิดแอปและกด Join Host เพื่อเริ่มใหม่",13,Color.GRAY));
         setContentView(scroll);
         try{saved=Config.load(this);ip.setText(saved.host);pin.setText(saved.pin.matches("[0-9]{6}")?saved.pin:"");if(saved.pin.length()==64)pin.setHint("จับคู่ด้วย QR แล้ว ไม่ต้องกรอก PIN");name.setText(saved.name);port.setText(String.valueOf(saved.port));}
-        catch(Exception e){state.setText("อ่านค่าที่บันทึกไม่ได้ กรุณากรอกใหม่");name.setText(Build.MODEL);port.setText("3000");}
+        catch(Exception e){state.setText("อ่านค่าที่บันทึกไม่ได้ กรุณากรอกใหม่");name.setText(Build.MODEL);port.setText("47010");}
     }
     private void join(){
         Config credentials=saved;

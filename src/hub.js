@@ -19,7 +19,17 @@ export class Hub extends EventEmitter {
   }
   async start() {
     this.server = net.createServer(socket => this.accept(socket));
-    await new Promise((resolve, reject) => { this.server.once('error', reject); this.server.listen(this.port, this.bind, resolve); });
+    try {
+      await this.listenOnce(this.port);
+    } catch (error) {
+      // Hybrid default: if the standard port is busy, fall back to an OS-assigned
+      // free port so the Hub still starts. Discovery replies and invitations carry
+      // the real port, so peers still connect. An explicit custom --port stays strict.
+      if (error.code !== 'EADDRINUSE' || this.port !== TCP_PORT) throw error;
+      this.emit('warning', `Port ${TCP_PORT} is busy; using an automatic free port instead.`);
+      this.port = 0;
+      await this.listenOnce(this.port);
+    }
     this.port = this.server.address().port;
     this.server.on('error', error => this.emit('warning', error.message));
     if (this.discoveryPort !== false) {
@@ -37,6 +47,13 @@ export class Hub extends EventEmitter {
       this.discovery.bind(this.discoveryPort, this.bind);
     }
     return this.port;
+  }
+  listenOnce(port) {
+    return new Promise((resolve, reject) => {
+      const onError = error => { this.server.removeListener('error', onError); reject(error); };
+      this.server.once('error', onError);
+      this.server.listen(port, this.bind, () => { this.server.removeListener('error', onError); resolve(); });
+    });
   }
   accept(socket) {
     const ip = socket.remoteAddress;
