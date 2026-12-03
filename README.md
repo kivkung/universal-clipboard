@@ -53,7 +53,7 @@ Requires **Node.js 22+**.
 From a checkout / release tarball:
 
 ```sh
-npm install -g ./universal-clipboard-lan-0.6.0.tgz
+npm install -g .\releases\0.6.0\universal-clipboard-lan-0.6.0.tgz
 uc setup
 ```
 
