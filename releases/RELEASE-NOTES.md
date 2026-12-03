@@ -1,3 +1,15 @@
+# 0.6.1 — พอร์ตเฉพาะของแอป (3 ธันวาคม 2026)
+
+Desktop package/lockfile และ Android versionName ตรงกันเป็น **0.6.1**, Android versionCode **9**. ไฟล์ build อยู่ใน directory นี้: `universal-clipboard-lan-0.6.1.tgz` และ `universal-clipboard-0.6.1.apk` (พร้อม `.idsig`) — ไฟล์ APK/TGZ/IDSIG ถูก gitignore เป็น local output ต้องอัปโหลดขึ้น GitHub Release ตอนเผยแพร่
+
+เปลี่ยนพอร์ต default จากที่ชนกับ dev server ทั่วไป (3000/3001) เป็นพอร์ตเฉพาะของแอป: **TCP 47010** และ **UDP discovery 47011** ถ้า TCP 47010 ชน Hub จะสลับไปพอร์ตว่างอัตโนมัติแล้ว announce พอร์ตจริงผ่าน discovery/QR (hybrid fallback) ทำให้ reconnect และจับคู่ผ่าน QR ยังทำงาน ส่วน `--port` ที่ระบุเองยัง strict (error ถ้าชน) นี่เป็นการเปลี่ยน default เท่านั้น `ucp/2` เหมือนเดิม ไม่ต้อง bump protocol แต่เครื่องที่จับคู่ไว้ควร re-pair ผ่าน QR ใหม่ และ firewall จะถามสิทธิ์รอบแรกบนพอร์ตใหม่
+
+```powershell
+npm install -g ./releases/0.6.1/universal-clipboard-lan-0.6.1.tgz
+```
+
+รวม source ปัจจุบัน: Local + Internet ผ่าน Cloudflare Quick Tunnel, QR invitation, history, batch, auto-files. รอบ build นี้ `npm test` ผ่าน **39 tests**
+
 # 0.5.0 — Local + Internet (9 ตุลาคม 2026)
 
 Desktop package/lockfile และ Android versionName ตรงกันเป็น **0.5.0**, Android versionCode **7**. ไฟล์ build ล่าสุดอยู่ใน directory นี้: `universal-clipboard-lan-0.5.0.tgz` และ `universal-clipboard-0.5.0.apk`. Android build ตรวจเวอร์ชัน desktop ให้ตรงกันก่อน build เพื่อป้องกัน release สลับรุ่น
