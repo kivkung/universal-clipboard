@@ -8,7 +8,7 @@ Every payload on the wire is encrypted with **AES-256-GCM** under a per-session 
 the whole thing runs on a documented wire protocol (**`ucp/2`**) that the Android app
 implements natively — no Node or Termux on the phone.
 
-`Version 0.6.0 · MIT · Protocol ucp/2`
+`Version 0.6.1 · MIT · Protocol ucp/2`
 
 > 🇹🇭 **ภาษาไทย** — คู่มือฉบับเต็มอยู่ที่ [README.th.md](README.th.md)
 
@@ -53,7 +53,7 @@ Requires **Node.js 22+**.
 From a checkout / release tarball:
 
 ```sh
-npm install -g .\releases\0.6.0\universal-clipboard-lan-0.6.0.tgz
+npm install -g .\releases\0.6.1\universal-clipboard-lan-0.6.1.tgz
 uc setup
 ```
 
