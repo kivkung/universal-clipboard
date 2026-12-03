@@ -19,6 +19,21 @@ breaking change for all peers and is called out explicitly below.
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-03
+
+### Changed
+- **Dedicated default ports**: TCP `47010` and UDP discovery `47011` (was `3000`/`3001`,
+  which collided with common dev servers). The wire protocol stays `ucp/2` — this is a
+  default change only, not a protocol bump.
+- **Hybrid port fallback**: if TCP `47010` is busy, the Hub binds an OS-assigned free port
+  and announces the real port via discovery/QR, so reconnect and QR pairing keep working.
+  An explicit `--port` remains strict (errors if busy).
+- Android `versionCode` 9, `versionName` 0.6.1; desktop `package.json`/`package-lock.json` 0.6.1.
+
+### Notes
+- Peers paired before this change should re-pair via QR; the OS firewall will prompt once on
+  the new port.
+
 ## [0.6.0] - 2026-10-24
 
 ### Added
@@ -53,5 +68,6 @@ breaking change for all peers and is called out explicitly below.
   all peers must be updated and re-paired; old state is not migrated automatically.
 
 [Unreleased]: https://github.com/kivkung/universal-clipboard/commits/main
+[0.6.1]: https://github.com/kivkung/universal-clipboard/releases/tag/v0.6.1
 [0.6.0]: https://github.com/kivkung/universal-clipboard/releases/tag/v0.6.0
 [0.5.0]: https://github.com/kivkung/universal-clipboard/releases/tag/v0.5.0
