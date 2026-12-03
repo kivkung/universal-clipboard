@@ -1,4 +1,4 @@
-# Universal Clipboard LAN — คู่มือภาษาไทย (Release 0.6.0)
+# Universal Clipboard LAN — คู่มือภาษาไทย (Release 0.6.1)
 
 > นี่คือคู่มือภาษาไทยฉบับเต็ม · ฉบับภาษาอังกฤษ (English, GitHub landing page)
 > อยู่ที่ [README.md](README.md)
@@ -31,8 +31,8 @@ Build ทั้ง desktop/APK จาก root ของ repo บน Windows:
 npm run build:release
 ```
 
-ผลอยู่ใน `releases/0.6.0/` ใช้เวอร์ชันจาก `package.json` และตรวจให้ตรงกับ Android/lockfile
-ติดตั้งไฟล์จาก checkout ด้วย `npm install -g ./releases/0.6.0/universal-clipboard-lan-0.6.0.tgz`
+ผลอยู่ใน `releases/0.6.1/` ใช้เวอร์ชันจาก `package.json` และตรวจให้ตรงกับ Android/lockfile
+ติดตั้งไฟล์จาก checkout ด้วย `npm install -g ./releases/0.6.1/universal-clipboard-lan-0.6.1.tgz`
 
 ## Android Share Intent (0.6.0)
 
@@ -48,10 +48,10 @@ Android APK พร้อมซอร์สอยู่ใน `android/` ใช�
 
 ## ติดตั้งง่าย
 
-ติดตั้ง Node.js 22 ขึ้นไป แล้วรับไฟล์ `universal-clipboard-lan-0.6.0.tgz` จากผู้ดูแล:
+ติดตั้ง Node.js 22 ขึ้นไป แล้วรับไฟล์ `universal-clipboard-lan-0.6.1.tgz` จากผู้ดูแล:
 
 ```sh
-npm install -g ./universal-clipboard-lan-0.6.0.tgz
+npm install -g ./universal-clipboard-lan-0.6.1.tgz
 uc setup
 ```
 
